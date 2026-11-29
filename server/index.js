@@ -8,7 +8,7 @@ env.config();
 const db=new pg.Client({
         user:process.env.USER,
         host:process.env.HOST,
-        port:process.env.PORT,
+        port:process.env.DB_PORT,
         password:process.env.PASSWORD,
         database:process.env.DATABASE
 });
@@ -16,7 +16,7 @@ db.connect();
 
 
 const app=express();
-const port=5000;
+const port = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.static("public"));
