@@ -45,7 +45,7 @@ function AddNew() {
         e.preventDefault();
         try {
             const body={bookname,isbn,dateofread,rating,bookauthor,summary,notes};
-            const response =await fetch("http://localhost:5000/add",{
+            const response =await fetch("https://fullstack-booknotes-pr.onrender.com/add",{
                 method:"POST",
                 headers:{"content-Type":"application/json"},
                 body:JSON.stringify(body)

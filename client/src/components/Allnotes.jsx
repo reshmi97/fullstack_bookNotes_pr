@@ -7,7 +7,7 @@ function Allnotes() {
     const [data, setdata] = useState([]);
     const getNotes=async ()=>{
         try{
-            const response= await fetch("http://localhost:5000/allnotes");
+            const response= await fetch("https://fullstack-booknotes-pr.onrender.com/allnotes");
             const jsonData= await response.json();
             setdata(jsonData);
             console.log("all notes data console");

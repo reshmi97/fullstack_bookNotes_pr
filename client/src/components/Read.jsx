@@ -10,7 +10,7 @@ function Read() {
 
     const getbook = async () => {
         try {
-            const response = await fetch(`http://localhost:5000/read/${id}`);
+            const response = await fetch(`https://fullstack-booknotes-pr.onrender.com/read/${id}`);
             const data = await response.json();
             console.log("one book read data cosnole");
             console.log(data);
@@ -24,7 +24,7 @@ function Read() {
     },[id]);//re-run if id changes
 
     async function deletenote(){
-        const response=await fetch(`http://localhost:5000/delete/${id}`);
+        const response=await fetch(`https://fullstack-booknotes-pr.onrender.com/delete/${id}`);
         if(response.ok){
             nevigate("/allnotes");
         }else{

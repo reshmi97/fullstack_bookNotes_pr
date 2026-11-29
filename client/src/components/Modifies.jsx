@@ -21,7 +21,7 @@ function Modifies() {
 
     const getbook = async () => {
         try {
-            const response = await fetch(`http://localhost:5000/read/${id}`);
+            const response = await fetch(`https://fullstack-booknotes-pr.onrender.com/read/${id}`);
             const data = await response.json();
             console.log("checking in getbook of book data is null???");
             console.log(data);
@@ -53,7 +53,7 @@ function Modifies() {
             e.preventDefault();
         try {
             const body = {id, bookname, isbn, dateofread, rating, bookauthor, summary, notes };
-            const response = await fetch(`http://localhost:5000/update`, {
+            const response = await fetch(`https://fullstack-booknotes-pr.onrender.com/update`, {
                 method: "PATCH",
                 headers: { "content-Type": "application/json" },
                 body: JSON.stringify(body),
