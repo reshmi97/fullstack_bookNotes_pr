@@ -1,12 +1,12 @@
 import './App.css';
 import React from 'react';
+import {createBrowserRouter, RouterProvider} from "react-router-dom";
 import Modifies from "./components/Modifies";
 import WelcomePage from "./components/Welcomepage";
 import Allnotes from "./components/Allnotes";
 import Read from "./components/Read";
 import Notfound from './components/Notfound';
 import AddNew from './components/AddNew';
-import {createBrowserRouter, RouterProvider} from "react-router-dom";
 import About from './components/About';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
