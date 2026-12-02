@@ -2,6 +2,7 @@ import React,{useState} from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "./Header";
 import style from "./AddNew.module.css";
+import { apiUrl } from "../api";
 
 function AddNew() {
     const [bookname,setname]=useState("");
@@ -11,6 +12,7 @@ function AddNew() {
     const [bookauthor,setauthor]=useState("");
     const [summary, setsummary]=useState("");
     const [notes, setnotes]=useState("");
+    const [error, setError]=useState("");
 
     const navigate=useNavigate();
 
@@ -45,16 +47,18 @@ function AddNew() {
         e.preventDefault();
         try {
             const body={bookname,isbn,dateofread,rating,bookauthor,summary,notes};
-            const response =await fetch("https://fullstack-booknotes-pr.onrender.com/add",{
+            const response =await fetch(apiUrl("/add"),{
                 method:"POST",
-                headers:{"content-Type":"application/json"},
+                headers:{"Content-Type":"application/json"},
                 body:JSON.stringify(body)
             });
-            if(response.ok){
-                navigate("/allnotes");
+            if (!response.ok) {
+                throw new Error(`Failed to add note (${response.status}).`);
             }
+            navigate("/allnotes");
         } catch (err ) {
-            console.log(err);
+            console.error(err);
+            setError("Could not save this note. Check the API connection and try again.");
         }
     }
 
@@ -63,13 +67,14 @@ function AddNew() {
             <Header />
             <h1 className={style.heading}>Add New Book</h1>
             <form onSubmit={onSubmitForm}>
-                <input className={style['feedback-input']} autofocus name="bookname" autocomplete="off"  placeholder="Book Name" onChange={handlename}/>
-                <input className={style['feedback-input']}  name="isbn" autocomplete="off" placeholder="ISBN" required onChange={handleisbn}/>
-                <input className={style['feedback-input']} name="dateofread" autocomplete="off" placeholder="Date Read" required onChange={handledateofread}/>
-                <input className={style['feedback-input']}  name="rating" autocomplete="off" placeholder="Rating" required onChange={handlerating}/>
-                <input className={style['feedback-input']}  name="bookauthor" autocomplete="off" placeholder="Book Author" onChange={handleauthor}/>
-                <textarea className={style['feedback-input']}  name="summary" autocomplete="off" placeholder="Summary" required onChange={handlesummary}></textarea>
-                <textarea className={style['feedback-input']}  name="notes" autocomplete="off" placeholder="Notes" required onChange={handlenotes}></textarea>
+                {error && <p role="alert">{error}</p>}
+                <input className={style['feedback-input']} autoFocus name="bookname" autoComplete="off" placeholder="Book Name" onChange={handlename}/>
+                <input className={style['feedback-input']} name="isbn" autoComplete="off" placeholder="ISBN" required onChange={handleisbn}/>
+                <input className={style['feedback-input']} name="dateofread" autoComplete="off" placeholder="Date Read" required onChange={handledateofread}/>
+                <input className={style['feedback-input']} name="rating" type="number" step="1" autoComplete="off" placeholder="Rating" required onChange={handlerating}/>
+                <input className={style['feedback-input']} name="bookauthor" autoComplete="off" placeholder="Book Author" onChange={handleauthor}/>
+                <textarea className={style['feedback-input']} name="summary" autoComplete="off" placeholder="Summary" required onChange={handlesummary}></textarea>
+                <textarea className={style['feedback-input']} name="notes" autoComplete="off" placeholder="Notes" required onChange={handlenotes}></textarea>
 
                 <button type="submit" >ADD</button>
             </form>

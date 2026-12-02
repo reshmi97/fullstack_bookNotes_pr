@@ -1,34 +1,39 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { NavLink, useNavigate, useParams } from "react-router-dom";
 import Header from "./Header";
 import style from "./Read.module.css";
+import { apiUrl } from "../api";
 
 function Read() {
     const { id } = useParams();
-    const [book, setbook] = useState([]);
+    const [book, setbook] = useState({});
     const nevigate=useNavigate();
 
-    const getbook = async () => {
+    const getbook = useCallback(async () => {
         try {
-            const response = await fetch(`https://fullstack-booknotes-pr.onrender.com/read/${id}`);
+            const response = await fetch(apiUrl(`/read/${id}`));
+            if (!response.ok) {
+                throw new Error(`Failed to load book (${response.status}).`);
+            }
             const data = await response.json();
-            console.log("one book read data cosnole");
-            console.log(data);
             setbook(data);
         } catch (err) {
-            console.log(err);
+            console.error(err);
         }
-    }
+    }, [id]);
     useEffect(() => {
         getbook();
-    },[id]);//re-run if id changes
+    }, [getbook]);
 
-    async function deletenote(){
-        const response=await fetch(`https://fullstack-booknotes-pr.onrender.com/delete/${id}`);
-        if(response.ok){
+    async function deletenote() {
+        try {
+            const response = await fetch(apiUrl(`/delete/${id}`), { method: "DELETE" });
+            if (!response.ok) {
+                throw new Error(`Failed to delete book (${response.status}).`);
+            }
             nevigate("/allnotes");
-        }else{
-            console.log("err in deletion");
+        } catch (err) {
+            console.error(err);
         }
     }
 
@@ -37,7 +42,7 @@ function Read() {
             <Header />
             <div className={style.bookInfo}>
                 <div className={style.bookdetail}>
-                    <img className={style.readimg} src={`https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`} />
+                    <img className={style.readimg} src={`https://covers.openlibrary.org/b/isbn/${book.isbn}-M.jpg`} alt={`${book.bookname || "Book"} cover`} />
                     <h2 className={style.bookName}>
                         {book.bookname}
                     </h2>

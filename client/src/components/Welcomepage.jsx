@@ -1,17 +1,16 @@
 import React from "react";
 import book from "../assets/images/book2.png";
 import styles from  './Welcomepage.module.css';
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import Header from "./Header";
 
 function WelcomePage() {
-    const nevigate=useNavigate();
     return (
         <div>
             <Header />
             <div className="px-4 py-5 my-5 text-center">
                 <div className={styles.bookimage}>
-                    <img className="d-block mx-auto mb-4" style={{height:"100px"}} src={book} />
+                    <img className="d-block mx-auto mb-4" style={{height:"100px"}} src={book} alt="Book" />
                 </div>
                 <h1 className="display-5 fw-bold text-body-emphasis">WELCOME ON BOOK NOTES</h1>
                 <div className="col-lg-6 mx-auto">
